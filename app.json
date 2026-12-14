@@ -1,3 +1,4 @@
+
 {
   "expo": {
     "name": "mi-primera-app",
@@ -6,6 +7,12 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+
+    "androidStatusBar": {
+      "backgroundColor": "#1565C0",
+      "barStyle": "light-content"
+    },
+
     "ios": {
       "supportsTablet": true
     },

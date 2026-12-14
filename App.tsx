@@ -1,20 +1,42 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+
+import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
+import { StyleSheet, View, StatusBar } from 'react-native';
+import EmployeeList from './src/components/EmployeeList';
+import CompanyHeader from './src/components/CompanyHeader';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <View style={styles.appContainer}>
+
+        <StatusBar barStyle="light-content" />
+
+        <SafeAreaView style={styles.safeArea}>
+          <View style={styles.container}>
+            <CompanyHeader />
+            <EmployeeList />
+          </View>
+        </SafeAreaView>
+
+      </View>
+    </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
+  appContainer: {
+    flex: 1,
+    backgroundColor: '#1565C0',
+  },
+
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#94D9EE',
+  },
+
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    paddingHorizontal: 20,
   },
+  
 });
